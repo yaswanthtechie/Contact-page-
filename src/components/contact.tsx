@@ -6,12 +6,12 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { FaqAccordion } from "@/components/ui/faq-chat-accordion";
 import { Badge } from "@/components/ui/badge";
 import { Mail, MessageSquare, Phone, CheckCircle2, ShieldCheck, Zap, ArrowRight, Github, Linkedin } from "lucide-react";
 import { StatusBadge } from "@/components/ui/status-badge";
 import { RiCheckboxCircleFill, RiCloseCircleLine, RiShieldCheckLine } from "@remixicon/react";
+import { HandWrittenTitle } from "@/components/ui/hand-writing-text";
 
 function classNames(...classes: Array<string | false | null | undefined>) {
   return classes.filter(Boolean).join(" ");
@@ -21,7 +21,6 @@ export default function Contact() {
   // Form state
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
-  const [topic, setTopic] = useState<string | undefined>(undefined);
   const [message, setMessage] = useState("");
   const [loading, setLoading] = useState(false);
   const [success, setSuccess] = useState<string | null>(null);
@@ -30,22 +29,32 @@ export default function Contact() {
   const faqData = [
     {
       id: 1,
-      question: "How quickly can we start?",
-      answer: "We can usually begin within a week. For urgent engagements, we'll try to accommodate a 48-hour kickoff.",
+      question: "How does the resume optimization work?",
+      answer: "Our AI scans your resume, finds gaps, and suggests improvements for ATS and recruiters.",
       icon: "⚡",
       iconPosition: "right" as const,
     },
     {
       id: 2,
-      question: "How do you price projects?",
-      answer: "Fixed-scope sprints for well-defined work, or weekly retainers for ongoing collaboration. No surprise invoices.",
+      question: "What file formats do you support?",
+      answer: "Upload PDF, DOCX, or TXT; export in PDF or Word.",
     },
     {
       id: 3,
-      question: "What about data security?",
-      answer: "We follow least-privilege access and keep secrets in your infra. We can align with SOC2 processes.",
+      question: "Is my data secure and private?",
+      answer: "We use enterprise-grade security. Your data is encrypted, never shared, and can be deleted anytime.",
       icon: "🔐",
       iconPosition: "left" as const,
+    },
+    {
+      id: 4,
+      question: "Can I get a refund if not satisfied?",
+      answer: "We offer a 7-day money-back guarantee. If you're not satisfied with the results, contact us for a full refund.",
+    },
+    {
+      id: 5,
+      question: "Do you offer bulk discounts for teams?",
+      answer: "Yes, we have special pricing for teams and organizations. Contact our sales team for custom enterprise solutions.",
     },
   ];
 
@@ -54,10 +63,9 @@ export default function Contact() {
     if (!name.trim()) e.name = "Please enter your name";
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (!emailRegex.test(email)) e.email = "Enter a valid email";
-    if (!topic) e.topic = "Choose a topic";
     if (message.trim().length < 10) e.message = "Message should be at least 10 characters";
     return e;
-  }, [name, email, topic, message]);
+  }, [name, email, message]);
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -74,7 +82,6 @@ export default function Contact() {
       setSuccess("Thanks! We'll get back to you within 1 business day.");
       setName("");
       setEmail("");
-      setTopic(undefined);
       setMessage("");
     } catch (err) {
       setError("Something went wrong. Please try again.");
@@ -94,22 +101,22 @@ export default function Contact() {
           <Badge className="mb-4 bg-secondary text-secondary-foreground border border-border">PrimoBoost AI</Badge>
           <h1 className="text-4xl sm:text-6xl font-semibold tracking-tight leading-[1.1]">
             <span className="bg-clip-text text-transparent bg-gradient-to-r from-purple-500 via-fuchsia-500 to-cyan-500">Talk to a human</span>{" "}
-            about your AI acceleration
+            to accelerate your career with us
           </h1>
           <p className="mt-4 text-muted-foreground max-w-2xl">
-            We help teams ship AI features faster. Tell us what you're building—strategy, integration, or productionization—and we'll jump in.
+          From resume optimization to job-ready guidance, tell us your career goals, and we’ll make AI work for you.
           </p>
           <div className="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-4">
             {[
               {
                 icon: Mail,
                 label: "Email us",
-                desc: "hello@primoboost.ai",
+                desc: "primoboostai@gmail.com",
               },
               {
                 icon: MessageSquare,
                 label: "Live chat",
-                desc: "Weekdays 9am–6pm IST",
+                desc: "Available 24/7 for quick support",
               },
               {
                 icon: Phone,
@@ -238,24 +245,6 @@ export default function Contact() {
                   </div>
                 </div>
 
-                <div className="space-y-2">
-                  <Label>Topic</Label>
-                  <Select value={topic} onValueChange={setTopic}>
-                    <SelectTrigger className={classNames(errors.topic && "ring-1 ring-destructive/60")}> 
-                      <SelectValue placeholder="Choose a topic" />
-                    </SelectTrigger>
-                    <SelectContent>
-                      <SelectItem value="support">Product support</SelectItem>
-                      <SelectItem value="integration">Integration help</SelectItem>
-                      <SelectItem value="consulting">Consulting</SelectItem>
-                      <SelectItem value="partnerships">Partnerships</SelectItem>
-                      <SelectItem value="other">Other</SelectItem>
-                    </SelectContent>
-                  </Select>
-                  {errors.topic && (
-                    <p className="text-destructive text-xs">{errors.topic}</p>
-                  )}
-                </div>
 
                 <div className="space-y-2">
                   <Label htmlFor="message">Message</Label>
@@ -295,7 +284,7 @@ export default function Contact() {
                   />
                   <div className="pb-1">
                     <p className="font-medium">Karthik</p>
-                    <p className="text-muted-foreground text-sm">Founder & Lead Engineer</p>
+                    <p className="text-muted-foreground text-sm">Lead Engineer</p>
                     <div className="flex gap-2 mt-2">
                       <Button asChild size="icon" variant="outline" className="size-8">
                         <a href="#" aria-label="GitHub"><Github className="size-4" /></a>
@@ -307,14 +296,16 @@ export default function Contact() {
                   </div>
                 </div>
                 <p className="mt-4 text-sm text-muted-foreground">
-                  I've helped teams move from prototype to production with pragmatic AI systems—evaluations, guardrails, and shipping fast without breaking things.
+                  One Developer, Complete Solution
+                </p>
+                <p className="mt-2 text-sm text-muted-foreground">
+                  PrimoBoost was built by a single developer with a passion for creating accessible, high-quality tools for students and professionals. The platform is committed to continuous improvement and new feature updates.
                 </p>
                 <ul className="mt-4 space-y-2">
                   {[
-                    "Production-first, not hype-first",
-                    "Transparent pricing and timelines",
-                    "Privacy and security by default",
-                    "We hand over docs, not black boxes",
+                    "All-in-one resume optimization platform",
+                    "Built with a focus on user needs",
+                    "Continuous updates and new features",
                   ].map((point) => (
                     <li key={point} className="flex items-start gap-2">
                       <CheckCircle2 className="mt-0.5 size-4 text-green-500" />
@@ -343,6 +334,23 @@ export default function Contact() {
                 />
               </CardContent>
             </Card>
+          </div>
+        </div>
+      </section>
+
+      {/* Ready to Jump-Start Section */}
+      <section className="mx-auto max-w-6xl px-6 py-12 sm:py-16">
+        <div className="text-center mb-8">
+          <h2 className="text-3xl sm:text-4xl font-semibold tracking-tight mb-6">
+            Ready to Jump-Start Your Career
+          </h2>
+          <div className="relative">
+            <a href="https://primoboostai.in/" target="_blank" rel="noopener noreferrer" className="block cursor-pointer hover:opacity-80 transition-opacity duration-300">
+              <HandWrittenTitle 
+                title="Get started now" 
+                subtitle="Boost your career with us"
+              />
+            </a>
           </div>
         </div>
       </section>
