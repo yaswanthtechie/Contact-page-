@@ -10,6 +10,8 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { FaqAccordion } from "@/components/ui/faq-chat-accordion";
 import { Badge } from "@/components/ui/badge";
 import { Mail, MessageSquare, Phone, CheckCircle2, ShieldCheck, Zap, ArrowRight, Github, Linkedin } from "lucide-react";
+import { StatusBadge } from "@/components/ui/status-badge";
+import { RiCheckboxCircleFill, RiCloseCircleLine, RiShieldCheckLine } from "@remixicon/react";
 
 function classNames(...classes: Array<string | false | null | undefined>) {
   return classes.filter(Boolean).join(" ");
@@ -144,26 +146,42 @@ export default function Contact() {
       {/* Trust / Stats */}
       <section className="bg-secondary/60 border-y border-border/70">
         <div className="mx-auto max-w-6xl px-6 py-8 sm:py-10">
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-6 text-center">
-            <div>
-              <p className="text-3xl font-semibold">98%</p>
-              <p className="text-muted-foreground text-sm">CSAT last quarter</p>
-            </div>
-            <div>
-              <p className="text-3xl font-semibold">30+ </p>
-              <p className="text-muted-foreground text-sm">AI features shipped</p>
-            </div>
-            <div>
-              <p className="text-3xl font-semibold"><span className="align-middle">⚡</span>2x</p>
-              <p className="text-muted-foreground text-sm">Faster time-to-ship</p>
-            </div>
-            <div className="flex items-center justify-center gap-3">
-              <img
-                alt="Security badge"
-                src="https://images.unsplash.com/photo-1578237494416-468baf3fad6f?q=80&w=200&auto=format&fit=crop"
-                className="h-8 w-8 rounded object-cover"
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-center">
+            <div className="flex items-center justify-center">
+              <StatusBadge
+                leftIcon={RiCheckboxCircleFill}
+                rightIcon={RiCloseCircleLine}
+                leftLabel="98% CSAT"
+                rightLabel="Last quarter"
+                status="success"
               />
-              <p className="text-sm">SOC2-ready processes</p>
+            </div>
+            <div className="flex items-center justify-center">
+              <StatusBadge
+                leftIcon={RiShieldCheckLine}
+                rightIcon={RiCloseCircleLine}
+                leftLabel="30+ AI features"
+                rightLabel="Shipped"
+                status="success"
+              />
+            </div>
+            <div className="flex items-center justify-center">
+              <StatusBadge
+                leftIcon={RiShieldCheckLine}
+                rightIcon={RiCloseCircleLine}
+                leftLabel="2x faster"
+                rightLabel="Time-to-ship"
+                status="success"
+              />
+            </div>
+            <div className="flex items-center justify-center">
+              <StatusBadge
+                leftIcon={RiShieldCheckLine}
+                rightIcon={RiCloseCircleLine}
+                leftLabel="SOC2-ready"
+                rightLabel="Processes"
+                status="default"
+              />
             </div>
           </div>
         </div>
